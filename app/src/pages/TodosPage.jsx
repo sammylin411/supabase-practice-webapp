@@ -68,6 +68,18 @@ export default function TodosPage() {
     }
   }
 
+  async function handleEdit(todo, title) {
+    try {
+      setError('')
+      const updated = await updateTodo(todo.id, { title })
+      setTodos((current) => current.map((t) => (t.id === todo.id ? updated : t)))
+      return true
+    } catch {
+      setError(SAVE_ERROR)
+      return false
+    }
+  }
+
   const left = todos.filter((t) => !t.done).length
 
   return (
@@ -98,7 +110,7 @@ export default function TodosPage() {
         ) : (
           <ul className="divide-y divide-slate-100 rounded-lg bg-white shadow-sm">
             {todos.map((todo) => (
-              <TodoItem key={todo.id} todo={todo} onToggle={handleToggle} onDelete={handleDelete} />
+              <TodoItem key={todo.id} todo={todo} onToggle={handleToggle} onDelete={handleDelete} onEdit={handleEdit} />
             ))}
           </ul>
         )}
